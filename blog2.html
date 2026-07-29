@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — The Problem Every Wild Animal Is Actually Solving</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --ink: #1e2b26;
+    --coral: #c1502e;
+    --amber: #b5651d;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 1.5rem;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.75rem;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.16;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: #45493f;
+    font-weight: 300;
+    max-width: 60ch;
+  }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .problem-list{
+    margin: 2rem 0 2.5rem;
+  }
+  .problem{
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(27,58,75,0.12);
+  }
+  .problem:first-child{ padding-top: 0; }
+  .problem .pmark{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .problem h3{
+    font-family: 'Fraunces', serif;
+    font-size: 1.12rem;
+    margin: 0 0 0.4rem;
+    color: var(--forest);
+  }
+  .problem p{ margin: 0; font-size: 0.98rem; }
+  .problem .example{
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--stone);
+    font-style: italic;
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin: 2.6rem 0;
+    border-top: 1px solid rgba(27,58,75,0.2);
+    border-bottom: 1px solid rgba(27,58,75,0.2);
+  }
+
+  .migration-strip{
+    background: #fff;
+    border: 1px solid rgba(27,58,75,0.12);
+    border-radius: 8px;
+    padding: 1.6rem 1.8rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .migration-strip h4{
+    font-family: 'Fraunces', serif;
+    color: var(--sky-deep);
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+  .mrow{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed rgba(27,58,75,0.15);
+    font-size: 0.92rem;
+  }
+  .mrow:last-child{ border-bottom: none; }
+  .mrow .mspecies{ font-weight: 600; color: var(--ink); }
+  .mrow .mdist{ color: var(--water); font-family: 'Fraunces', serif; font-weight: 700; }
+
+  .action-panel{
+    background: var(--forest);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .action-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .problem{ grid-template-columns: 40px 1fr; }
+    .mrow{ flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="kicker">NatureNest &middot; Journal</div>
+  <h1>The Problem Every Wild Animal Is Actually Solving</h1>
+  <p>Strip away the specifics of any species and most animal behavior reduces to a handful of recurring engineering problems — and the solutions are often stranger than fiction would invent.</p>
+</header>
+
+<main>
+  <article>
+    <p>Wildlife documentaries tend to present animal behavior as spectacle: the chase, the display, the migration shot from a helicopter. That framing isn't wrong, but it can obscure something more useful — most of what looks like spectacle is actually a solution to a fairly small set of recurring problems that every wild animal faces in some form. How do you find enough food without becoming food yourself. How do you survive a season your body isn't built for. How do you find a mate across a landscape too large to search randomly. Looking at animal behavior through that lens turns an endless catalog of species trivia into something closer to a shared design brief, solved differently by every lineage that's ever faced it.</p>
+
+    <h2 class="section-title">Four Problems, Answered Very Differently</h2>
+    <div class="problem-list">
+      <div class="problem">
+        <div class="pmark">01</div>
+        <div>
+          <h3>Surviving a season you're not built for</h3>
+          <p>Most animals aren't equipped to function through extreme cold, heat, or drought, so evolution has produced several distinct workarounds rather than one universal fix.</p>
+          <span class="example">Arctic ground squirrels drop their body temperature below freezing during hibernation; desert-adapted frogs seal themselves in a cocoon of shed skin and wait out drought underground for years.</span>
+        </div>
+      </div>
+      <div class="problem">
+        <div class="pmark">02</div>
+        <div>
+          <h3>Finding a mate in a landscape too large to search</h3>
+          <p>Random searching doesn't scale across large or dense habitats, so many species rely on long-range signals instead of direct search.</p>
+          <span class="example">Male humpback whales sing complex songs that travel for tens of kilometers underwater; fireflies use synchronized light patterns species-specific enough to avoid cross-species confusion.</span>
+        </div>
+      </div>
+      <div class="problem">
+        <div class="pmark">03</div>
+        <div>
+          <h3>Avoiding being eaten without being able to fight back</h3>
+          <p>For prey species too small or slow to fight, deterrence, deception, and misdirection substitute for actual defense.</p>
+          <span class="example">Some caterpillars mimic snake heads convincingly enough to startle bird predators; octopuses can change both color and skin texture within a fraction of a second to vanish against a backdrop.</span>
+        </div>
+      </div>
+      <div class="problem">
+        <div class="pmark">04</div>
+        <div>
+          <h3>Navigating without landmarks</h3>
+          <p>Long migrations often cross open ocean or featureless terrain with no visual reference points, so several species have evolved senses humans lack entirely.</p>
+          <span class="example">Sea turtles and several bird species can detect variations in Earth's magnetic field precise enough to navigate thousands of kilometers back to a specific nesting site.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pull">Camouflage, migration, and hibernation aren't separate topics in biology. They're the same question — how do you survive a world built for someone else's body — answered three different ways.</div>
+
+    <h2 class="section-title">Migration by the Numbers</h2>
+    <p>Migration is one of the clearest examples of how differently species solve the same basic problem — access to seasonal resources — depending on their size, speed, and environment. Some of the distances involved are difficult to intuit at human scale:</p>
+
+    <div class="migration-strip">
+      <h4>Longest documented migrations</h4>
+      <div class="mrow">
+        <span class="mspecies">Arctic tern</span>
+        <span class="mdist">~70,000 km / year</span>
+      </div>
+      <div class="mrow">
+        <span class="mspecies">Gray whale</span>
+        <span class="mdist">~20,000 km round trip</span>
+      </div>
+      <div class="mrow">
+        <span class="mspecies">Monarch butterfly</span>
+        <span class="mdist">~4,000 km, over multiple generations</span>
+      </div>
+      <div class="mrow">
+        <span class="mspecies">Leatherback sea turtle</span>
+        <span class="mdist">~16,000 km round trip</span>
+      </div>
+    </div>
+
+    <p>The monarch butterfly entry is worth pausing on, because it complicates the usual assumption that migration requires memory of a route. No individual monarch survives the full round trip between Mexico and Canada — the journey spans three or four successive generations, each one flying a leg of a route it has never personally traveled before, using a combination of inherited orientation cues and environmental signals rather than learned experience. It's one of the clearest examples in biology of complex behavior encoded without anything resembling individual memory.</p>
+
+    <h2 class="section-title">Intelligence Doesn't Look the Way Fiction Suggests</h2>
+    <p>Popular culture tends to rank animal intelligence on a single scale, with humans at the top and everything else beneath. Field research increasingly complicates that picture: intelligence in the wild is highly specialized to the problem a species actually needs to solve, which makes cross-species comparison less meaningful than it first appears. Crows and some parrot species demonstrate tool use and problem-solving abilities that rival primates in controlled tests. Octopuses solve novel physical puzzles despite having a nervous system organized so differently from vertebrates that a large share of their neurons sit in their arms rather than a central brain. Elephants show behaviors consistent with grief responses around dead herd members. None of these examples map cleanly onto a single "smart to less smart" ranking — they're better understood as different cognitive toolkits, each shaped by a different set of survival problems.</p>
+
+    <div class="action-panel">
+      <h2>How Wildlife Actually Gets Protected</h2>
+      <ul>
+        <li><strong>Protect migration corridors</strong>, not just endpoint habitats — a species that survives on both ends of a route can still be lost if the path between is severed.</li>
+        <li><strong>Reduce light and noise pollution</strong> near coastlines and flyways, both of which disrupt magnetic and celestial navigation cues.</li>
+        <li><strong>Support anti-poaching enforcement</strong> in regions where illegal wildlife trade remains a primary threat to large mammal populations.</li>
+        <li><strong>Fund long-term field research</strong>, since many of these behaviors were only documented after decades of patient observation.</li>
+        <li><strong>Reconsider single-species conservation framing</strong> in favor of protecting the interactions — predator-prey, migratory, seasonal — that define how a species actually survives.</li>
+      </ul>
+    </div>
+
+    <p>None of this is meant to strip the wonder out of watching a whale breach or a monarch land after a journey it never personally rehearsed. If anything, understanding the underlying problem each behavior solves adds a layer that spectacle alone doesn't provide — a reminder that what looks like a singular, almost impossible feat is usually the current best answer to a design problem every wild animal, in some form, has been working on for a very long time.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Looking at wild behavior as problems solved, not just spectacle.</div>
+</footer>
+
+</body>
+</html>

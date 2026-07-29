@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — The Ocean Has Neighborhoods, and Most of Them Are in the Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --ink: #1e2b26;
+    --coral: #c1502e;
+    --z1: #6fc3c9;
+    --z2: #2f8fa3;
+    --z3: #1f5f7a;
+    --z4: #12385a;
+    --z5: #081b30;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 1.5rem;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.75rem;
+    color: var(--z2);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.16;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: #45493f;
+    font-weight: 300;
+    max-width: 60ch;
+  }
+
+  .depth-chart{
+    max-width: 820px;
+    margin: 1rem auto 2.5rem;
+    padding: 0 2rem;
+  }
+  .dzone{
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: stretch;
+    min-height: 78px;
+  }
+  .dzone .zlabel{
+    color: #fff;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dzone .zlabel .zname{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .dzone .zlabel .zdepth{
+    font-size: 0.72rem;
+    opacity: 0.8;
+    margin-top: 0.1rem;
+  }
+  .dzone .zdesc{
+    background: #fff;
+    padding: 0.9rem 1.3rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.92rem;
+    color: #2c2a22;
+    border-bottom: 1px solid rgba(27,58,75,0.08);
+  }
+  .dzone:nth-child(1) .zlabel{ background: var(--z1); }
+  .dzone:nth-child(2) .zlabel{ background: var(--z2); }
+  .dzone:nth-child(3) .zlabel{ background: var(--z3); }
+  .dzone:nth-child(4) .zlabel{ background: var(--z4); }
+  .dzone:nth-child(5) .zlabel{ background: var(--z5); }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin: 2.6rem 0;
+    border-top: 1px solid rgba(27,58,75,0.2);
+    border-bottom: 1px solid rgba(27,58,75,0.2);
+  }
+
+  .threat-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .threat-card{
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(27,58,75,0.12);
+    padding: 1.2rem 1.4rem;
+    border-left: 4px solid var(--coral);
+  }
+  .threat-card h4{
+    font-family: 'Fraunces', serif;
+    font-size: 1.02rem;
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+  }
+  .threat-card p{
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--stone);
+  }
+
+  .action-panel{
+    background: var(--z3);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .action-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .threat-grid{ grid-template-columns: 1fr; }
+    .dzone{ grid-template-columns: 110px 1fr; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="kicker">NatureNest &middot; Journal</div>
+  <h1>The Ocean Has Neighborhoods, and Most of Them Are in the Dark</h1>
+  <p>Sunlight reaches only the top few hundred meters of the ocean. Beneath that, in total darkness that covers most of the planet's living space, an entire set of ecosystems operates on rules that have nothing to do with daylight.</p>
+</header>
+
+<div class="depth-chart">
+  <div class="dzone">
+    <div class="zlabel"><span class="zname">Sunlight zone</span><span class="zdepth">0 &ndash; 200m</span></div>
+    <div class="zdesc">Where photosynthesis happens: coral reefs, kelp forests, and the phytoplankton that produce roughly half of Earth's oxygen.</div>
+  </div>
+  <div class="dzone">
+    <div class="zlabel"><span class="zname">Twilight zone</span><span class="zdepth">200 &ndash; 1,000m</span></div>
+    <div class="zdesc">Dim, fading light; home to the largest daily animal migration on Earth as species rise to feed at night and descend by day.</div>
+  </div>
+  <div class="dzone">
+    <div class="zlabel"><span class="zname">Midnight zone</span><span class="zdepth">1,000 &ndash; 4,000m</span></div>
+    <div class="zdesc">No sunlight at all. Bioluminescence becomes the primary form of communication, camouflage, and hunting.</div>
+  </div>
+  <div class="dzone">
+    <div class="zlabel"><span class="zname">Abyssal zone</span><span class="zdepth">4,000 &ndash; 6,000m</span></div>
+    <div class="zdesc">Near-freezing, crushing pressure, and a food web often built around sinking organic debris from the surface, nicknamed "marine snow."</div>
+  </div>
+  <div class="dzone">
+    <div class="zlabel"><span class="zname">Hadal zone</span><span class="zdepth">6,000m+</span></div>
+    <div class="zdesc">The ocean's deepest trenches, still home to specialized life despite pressure exceeding a thousand times that at sea level.</div>
+  </div>
+</div>
+
+<main>
+  <article>
+    <p>The ocean covers roughly 70% of the planet's surface, but the more striking figure is volumetric: it makes up over 99% of Earth's habitable living space once depth is factored in. Land-based ecosystems, for all the attention they receive, occupy a comparatively thin sliver of the biosphere. Most of that oceanic volume has never been directly observed by a human being — researchers estimate that a large majority of the deep ocean remains unmapped and unexplored in any detail, which makes marine biology one of the few fields still capable of discovering large, previously unknown ecosystems.</p>
+
+    <h2 class="section-title">Life Organizes Itself Around Light, Not Land</h2>
+    <p>On land, ecosystems are shaped primarily by temperature and rainfall. In the ocean, depth and light penetration matter more than almost anything else, which is why marine biologists describe the water column in distinct zones rather than by geography alone. The sunlight zone, though it extends only a few hundred meters down, does the heaviest lifting: marine phytoplankton in this layer are responsible for producing an estimated half of the oxygen entering Earth's atmosphere, rivaling all land plants combined. Below that, the twilight zone hosts what's now understood to be the largest synchronized animal migration on the planet, as huge numbers of small fish, squid, and zooplankton rise toward the surface each night to feed and retreat to depth by dawn to avoid predators.</p>
+
+    <div class="pull">More people have flown to space than have visited the deepest point in the ocean.</div>
+
+    <h2 class="section-title">Coral Reefs: Small Footprint, Outsized Role</h2>
+    <p>Coral reefs cover under 1% of the ocean floor but support an estimated quarter of all marine species at some point in their life cycle, functioning as nurseries, feeding grounds, and shelter in an otherwise largely open, exposed ocean environment. A reef is, technically, a colony of tiny animals — coral polyps — that build a shared calcium carbonate skeleton over centuries, in partnership with photosynthetic algae living inside their tissue that supply most of the coral's energy. When ocean temperatures rise even briefly beyond a coral's narrow tolerance, that algae is expelled in a stress response called bleaching, leaving the white skeleton behind. A bleached reef isn't necessarily dead — corals can recover if temperatures drop again in time — but repeated bleaching events, now increasingly frequent, leave less recovery time between each one.</p>
+
+    <h2 class="section-title">Pressures the Open Ocean Doesn't Advertise</h2>
+    <div class="threat-grid">
+      <div class="threat-card">
+        <h4>Overfishing</h4>
+        <p>Roughly a third of assessed global fish stocks are currently fished at unsustainable levels, with some regional fisheries far past recovery thresholds.</p>
+      </div>
+      <div class="threat-card">
+        <h4>Plastic pollution</h4>
+        <p>An estimated several million metric tons of plastic enter the ocean annually, breaking down into microplastics now found from surface waters to the deepest trenches.</p>
+      </div>
+      <div class="threat-card">
+        <h4>Ocean acidification</h4>
+        <p>The ocean has absorbed a significant share of excess atmospheric CO2, lowering pH in ways that make it harder for shellfish and coral to build calcium carbonate structures.</p>
+      </div>
+      <div class="threat-card">
+        <h4>Deep-sea mining interest</h4>
+        <p>Rising demand for battery minerals has increased interest in mining the abyssal seafloor, an ecosystem scientists have barely begun to catalog.</p>
+      </div>
+    </div>
+
+    <p>What connects these pressures is that most of them are invisible from shore. A depleted fishery doesn't look different from a healthy one to someone standing on a beach; a reef losing its resilience to repeated bleaching can still look colorful between events. The ocean's sheer scale, which for centuries made it feel inexhaustible, is now part of what makes its decline hard to track and easy to underestimate — the damage is real and measurable, but it's distributed across an environment most people never see directly.</p>
+
+    <div class="action-panel">
+      <h2>What Actually Reduces the Pressure</h2>
+      <ul>
+        <li><strong>Choose sustainably certified seafood</strong> where available, since fishing pressure varies enormously by species and method.</li>
+        <li><strong>Reduce single-use plastic</strong>, particularly items that commonly end up as marine debris: bags, bottles, and packaging film.</li>
+        <li><strong>Support marine protected areas</strong> with real enforcement, not just designated boundaries on a map.</li>
+        <li><strong>Use reef-safe sunscreen</strong> when swimming near coral, since some chemical UV filters are toxic to coral larvae even in small concentrations.</li>
+        <li><strong>Back policy on deep-sea mining regulation</strong>, an emerging frontier where protections are still being written.</li>
+      </ul>
+    </div>
+
+    <p>Understanding the ocean's structure — its zones, its light dependence, its concentration of life in a thin surface layer above an almost incomprehensibly large dark volume — changes how the phrase "protect the ocean" lands. It isn't one ecosystem under threat; it's several, stacked on top of each other, each with different vulnerabilities and different timelines for recovery. Most of it is still, quite literally, in the dark, which makes paying attention to what's known one of the more direct ways to help protect what isn't.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Mapping the ocean's zones, from sunlight to the hadal deep.</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — Why a Mountain Is Really Several Climates Stacked on Top of Each Other</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --ink: #1e2b26;
+    --coral: #c1502e;
+    --e1: #6f9463;
+    --e2: #4c7357;
+    --e3: #6b6f5a;
+    --e4: #8f8a7a;
+    --e5: #cfd6dc;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 1.5rem;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.75rem;
+    color: var(--forest);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.16;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: #45493f;
+    font-weight: 300;
+    max-width: 60ch;
+  }
+
+  /* Mountain silhouette with elevation bands */
+  .elevation-block{
+    max-width: 820px;
+    margin: 1rem auto 2.5rem;
+    padding: 0 2rem;
+  }
+  .eband{
+    display: grid;
+    grid-template-columns: 1fr;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+  }
+  .estep{
+    display: grid;
+    grid-template-columns: 150px 1fr;
+  }
+  .estep .elabel{
+    color: #fff;
+    padding: 0.85rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .estep .elabel .ename{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .estep .elabel .ealt{
+    font-size: 0.7rem;
+    opacity: 0.85;
+    margin-top: 0.1rem;
+  }
+  .estep .edesc{
+    background: #fff;
+    padding: 0.85rem 1.2rem;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #2c2a22;
+    border-bottom: 1px solid rgba(27,58,75,0.08);
+  }
+  .estep:nth-child(1) .elabel{ background: var(--e1); color: #1c2916; }
+  .estep:nth-child(2) .elabel{ background: var(--e2); }
+  .estep:nth-child(3) .elabel{ background: var(--e3); }
+  .estep:nth-child(4) .elabel{ background: var(--e4); color: #24211a; }
+  .estep:nth-child(5) .elabel{ background: var(--e5); color: #24211a; }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 2rem 3rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    border-left: 4px solid var(--sun);
+    padding: 0.3rem 0 0.3rem 1.4rem;
+    margin: 2.5rem 0;
+  }
+
+  .range-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .range-card{
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(27,58,75,0.12);
+    padding: 1.2rem 1.4rem;
+    border-top: 4px solid var(--forest);
+  }
+  .range-card:nth-child(2){ border-top-color: var(--water); }
+  .range-card:nth-child(3){ border-top-color: var(--sun); }
+  .range-card:nth-child(4){ border-top-color: var(--coral); }
+  .range-card h4{
+    font-family: 'Fraunces', serif;
+    font-size: 1.02rem;
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+  }
+  .range-card p{
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--stone);
+  }
+
+  .action-panel{
+    background: var(--sky-deep);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .action-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .range-grid{ grid-template-columns: 1fr; }
+    .estep{ grid-template-columns: 100px 1fr; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="kicker">NatureNest &middot; Journal</div>
+  <h1>Why a Mountain Is Really Several Climates Stacked on Top of Each Other</h1>
+  <p>Climb a tall enough mountain and you pass through the same climate transitions you'd hit driving from the equator to the Arctic — compressed into a single day's walk.</p>
+</header>
+
+<div class="elevation-block">
+  <div class="eband">
+    <div class="estep">
+      <div class="elabel"><span class="ename">Foothill forest</span><span class="ealt">Base &ndash; ~1,000m</span></div>
+      <div class="edesc">Broadleaf or mixed forest, the mildest and most biodiverse elevation band, often heavily used for agriculture and settlement.</div>
+    </div>
+    <div class="estep">
+      <div class="elabel"><span class="ename">Montane forest</span><span class="ealt">~1,000 &ndash; 2,500m</span></div>
+      <div class="edesc">Cooler, wetter conditions favor conifers; cloud forests in tropical ranges capture moisture directly from persistent fog.</div>
+    </div>
+    <div class="estep">
+      <div class="elabel"><span class="ename">Subalpine</span><span class="ealt">~2,500 &ndash; 3,500m</span></div>
+      <div class="edesc">Stunted, wind-shaped trees mark the transition zone known as the krummholz, where forest gives way to open ground.</div>
+    </div>
+    <div class="estep">
+      <div class="elabel"><span class="ename">Alpine tundra</span><span class="ealt">~3,500 &ndash; 4,800m</span></div>
+      <div class="edesc">Above the treeline: low cushion plants, lichens, and specialized wildlife adapted to thin air, intense UV, and short growing seasons.</div>
+    </div>
+    <div class="estep">
+      <div class="elabel"><span class="ename">Nival zone</span><span class="ealt">4,800m+</span></div>
+      <div class="edesc">Permanent snow and ice, with life largely limited to wind-blown insects, algae, and the occasional high-altitude specialist bird.</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <article>
+    <p>Elevation does to climate what latitude does at a planetary scale, just compressed into a much shorter distance. Roughly every 150 meters of elevation gain cools the air by about one degree Celsius, which means a single mountain rising from tropical lowland to a snow-capped summit can pass through the same broad climate zones — tropical, temperate, subarctic, arctic — that would otherwise require thousands of kilometers of travel. This is why mountains, despite occupying a relatively small share of Earth's land area, host a disproportionate share of the planet's plant and animal diversity: a short hike upward is, ecologically speaking, a very long journey.</p>
+
+    <h2 class="section-title">The Treeline Is a Border With Real Consequences</h2>
+    <p>The treeline — the elevation above which trees stop growing — isn't a hard line so much as a gradient, marked by increasingly stunted, wind-battered trees called krummholz before giving way entirely to open alpine tundra. What sets the treeline's elevation varies by latitude and local climate, but the underlying cause is consistent: above a certain point, growing seasons become too short and temperatures too extreme for trees to complete the reproductive cycles they need. Species above the treeline have adapted accordingly — cushion plants that grow low and dense to avoid wind, insects with antifreeze compounds in their blood, mammals with specialized lung capacity for thin air. None of these adaptations transfer easily if the treeline shifts, which is exactly what's now being observed in many ranges as warming temperatures push forest cover upward.</p>
+
+    <div class="pull">Every mountain is a shortcut through climate zones that would otherwise take a continent to cross.</div>
+
+    <h2 class="section-title">Four Ranges, Four Different Pressures</h2>
+    <div class="range-grid">
+      <div class="range-card">
+        <h4>Himalaya</h4>
+        <p>Home to the world's highest peaks and a major freshwater source for nearly two billion people downstream, via glacier-fed rivers now retreating due to warming.</p>
+      </div>
+      <div class="range-card">
+        <h4>Andes</h4>
+        <p>The world's longest continental mountain range, spanning nearly the full range of Earth's climate zones from equatorial to subantarctic within a single chain.</p>
+      </div>
+      <div class="range-card">
+        <h4>Rockies</h4>
+        <p>Increasingly affected by bark beetle outbreaks, as warmer winters fail to kill off beetle populations that historically died back in deep cold.</p>
+      </div>
+      <div class="range-card">
+        <h4>East African Rift highlands</h4>
+        <p>Isolated volcanic peaks that function as "sky islands," hosting species found nowhere else after evolving in isolation from surrounding lowland habitat.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Why Mountain Species Have Nowhere Left to Go</h2>
+    <p>Mountain ecosystems illustrate a particularly stark version of a broader climate problem. As temperatures rise, species across many ecosystems shift toward the poles or upslope to stay within their historical temperature range. On a mountain, upslope migration eventually runs out of mountain — a dynamic researchers have described as an "escalator to extinction." A species already living near a summit has no higher elevation to retreat to, no cooler ground left to occupy. This is part of why alpine specialists — species adapted specifically to high-elevation conditions — tend to rank among the most climate-vulnerable groups globally, regardless of how large or stable their current population appears.</p>
+
+    <p>Mountains also concentrate an outsized share of the world's freshwater supply, stored as snowpack and glacial ice and released gradually through the year rather than all at once. Nearly two billion people rely, at least in part, on river systems fed by mountain snowmelt and glaciers, from the Ganges and Indus fed by the Himalaya to the rivers of the western Andes. Glacial retreat, now measurable across the majority of the world's monitored glaciers, doesn't just threaten mountain ecosystems directly — it threatens the timing and volume of water supply for populations living far downstream, who may never see the mountain in question.</p>
+
+    <div class="action-panel">
+      <h2>What Protecting Mountain Landscapes Involves</h2>
+      <ul>
+        <li><strong>Protecting habitat connectivity between elevation bands</strong>, so species have a continuous corridor to shift along rather than isolated patches.</li>
+        <li><strong>Monitoring treeline and glacier shifts</strong> as an early indicator of broader ecosystem change in a given range.</li>
+        <li><strong>Managing recreational and grazing pressure</strong> in fragile alpine tundra, which recovers extremely slowly once disturbed.</li>
+        <li><strong>Supporting downstream water policy</strong> that accounts for shrinking, less predictable glacial melt as a long-term supply source.</li>
+        <li><strong>Prioritizing sky-island and isolated-peak ecosystems</strong>, which often hold species found nowhere else and have limited options to adapt.</li>
+      </ul>
+    </div>
+
+    <p>Seen this way, a mountain range isn't a single landscape so much as a stack of them, each band shaped by an elevation-driven climate that mirrors what's found at wildly different latitudes elsewhere on the planet. That structure is what makes mountains such concentrated reservoirs of biodiversity — and also what makes them unusually fragile as the climate underneath every one of those bands continues to shift.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Reading the elevation bands that shape every mountain range.</div>
+</footer>
+
+</body>
+</html>

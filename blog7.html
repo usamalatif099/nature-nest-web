@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — How a Warming Climate Is Rewriting the Natural World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --forest-light: #6f9463;
+    --ink: #1e2b26;
+    --heat: #c1502e;
+    --ice: #8fbfd6;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    position: relative;
+    background: linear-gradient(100deg, var(--ice) 0%, var(--water) 45%, var(--heat) 100%);
+    padding: 4.5rem 2rem 4rem;
+    color: var(--sky-deep);
+  }
+  .hero-inner{
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(27,58,75,0.75);
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    font-weight: 700;
+    margin: 0 0 1.1rem;
+    line-height: 1.15;
+    color: #16232b;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: #223038;
+    font-weight: 400;
+    max-width: 56ch;
+    margin: 0 auto;
+  }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .signals{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .signal{
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(27,58,75,0.12);
+    padding: 1.2rem 1.4rem;
+    border-top: 4px solid var(--heat);
+  }
+  .signal:nth-child(2){ border-top-color: var(--ice); }
+  .signal:nth-child(3){ border-top-color: var(--forest); }
+  .signal:nth-child(4){ border-top-color: var(--sun); }
+  .signal .num{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--sky-deep);
+    display: block;
+  }
+  .signal .desc{
+    font-size: 0.88rem;
+    color: var(--stone);
+    margin-top: 0.3rem;
+  }
+
+  .region-table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.94rem;
+  }
+  .region-table th{
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    background: var(--sky-deep);
+    color: var(--sand);
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+  }
+  .region-table td{
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(27,58,75,0.12);
+    vertical-align: top;
+  }
+  .region-table tr:nth-child(even) td{
+    background: rgba(47,82,51,0.05);
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin: 2.6rem 0;
+    border-top: 1px solid rgba(27,58,75,0.2);
+    border-bottom: 1px solid rgba(27,58,75,0.2);
+  }
+
+  .adapt-panel{
+    background: var(--forest);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .adapt-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .adapt-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .adapt-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .signals{ grid-template-columns: 1fr; }
+    .region-table{ font-size: 0.85rem; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">NatureNest &middot; Journal</div>
+    <h1>How a Warming Climate Is Rewriting the Natural World</h1>
+    <p>Climate change doesn't arrive as a single event. It arrives as a shifted average, and ecosystems built around the old average are the first to feel the difference.</p>
+  </div>
+</header>
+
+<main>
+  <article>
+    <p>A degree or two of average warming sounds modest, the kind of shift a person barely notices walking outside. Ecosystems notice it differently. A coral reef bleaches at temperatures a fraction of a degree above its historical tolerance. A migratory bird arrives at a breeding ground to find the insects it depends on already hatched and gone, because warmer springs moved the insects' timeline but not the bird's. Climate change doesn't act on nature as a blunt, uniform force — it acts on the narrow tolerances that species evolved around, which is why relatively small average shifts can produce outsized disruption.</p>
+
+    <h2 class="section-title">Four Signals Worth Understanding</h2>
+    <div class="signals">
+      <div class="signal">
+        <span class="num">Ocean heat</span>
+        <div class="desc">Over 90% of excess heat trapped by greenhouse gases has been absorbed by the oceans, driving marine heatwaves and coral bleaching events.</div>
+      </div>
+      <div class="signal">
+        <span class="num">Ice retreat</span>
+        <div class="desc">Arctic sea ice extent has declined sharply across recent decades, shortening the hunting season for ice-dependent species like polar bears.</div>
+      </div>
+      <div class="signal">
+        <span class="num">Range shifts</span>
+        <div class="desc">Many species are moving toward the poles or higher elevations at measurable rates as they track their historical temperature range.</div>
+      </div>
+      <div class="signal">
+        <span class="num">Phenology mismatch</span>
+        <div class="desc">Migration, flowering, and breeding timed to seasonal cues are drifting out of sync as spring arrives earlier in many regions.</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">The Same Trend, Playing Out Differently by Place</h2>
+    <p>Climate change is often described in global averages, but its effects on nature are intensely local, shaped by what already lived in a given place and how narrow its tolerances were. A short regional sketch makes this concrete:</p>
+
+    <table class="region-table">
+      <tr>
+        <th>Region</th>
+        <th>What's changing</th>
+      </tr>
+      <tr>
+        <td>Coral reefs (global tropics)</td>
+        <td>Marine heatwaves trigger bleaching events when water temperatures exceed coral's narrow thermal tolerance, even briefly.</td>
+      </tr>
+      <tr>
+        <td>Arctic tundra</td>
+        <td>Permafrost thaw is releasing stored carbon and methane while reshaping habitat for caribou and migratory birds.</td>
+      </tr>
+      <tr>
+        <td>Temperate forests</td>
+        <td>Longer, warmer growing seasons are shifting the range of pest species like bark beetles into previously unsuitable elevations.</td>
+      </tr>
+      <tr>
+        <td>Mountain ecosystems</td>
+        <td>Species are shifting upslope to stay within their temperature range, but summit-adapted species eventually run out of mountain.</td>
+      </tr>
+      <tr>
+        <td>Coastal wetlands</td>
+        <td>Sea-level rise and saltwater intrusion are converting freshwater marsh to salt marsh faster than some plant communities can adapt.</td>
+      </tr>
+    </table>
+
+    <div class="pull">The species most at risk aren't always the most visibly threatened — they're often the ones with nowhere left to shift.</div>
+
+    <h2 class="section-title">Why Some Ecosystems Absorb Change Better Than Others</h2>
+    <p>Not every ecosystem responds to warming the same way, and the difference often comes down to redundancy and connectivity. A forest with high species diversity and intact corridors to higher elevation has options — species can shift range gradually as conditions change. A fragmented landscape, cut into isolated patches by agriculture or development, forces the same species to either adapt in place or disappear locally, because there's no corridor left to move through. This is part of why habitat connectivity has become as central to climate adaptation strategy as emissions reduction itself: even under an optimistic warming scenario, ecosystems need room to shift, and much of that room has already been built over.</p>
+
+    <p>Mountain ecosystems illustrate the limit case starkly. Species retreating upslope to stay within their temperature range eventually run out of mountain — a phenomenon researchers sometimes call the "escalator to extinction." There's no equivalent migration route for a species that's already near a summit, which is one reason alpine and polar specialists tend to rank among the most climate-vulnerable groups, independent of how threatened they appear by other measures like population size.</p>
+
+    <div class="adapt-panel">
+      <h2>What Helps Nature Adapt</h2>
+      <ul>
+        <li><strong>Habitat corridors</strong> that let species shift range gradually rather than becoming stranded in place.</li>
+        <li><strong>Reducing non-climate stressors</strong> — pollution, overfishing, habitat loss — so ecosystems have more capacity to absorb climate stress on top.</li>
+        <li><strong>Protecting climate refugia</strong>, the pockets of a landscape — often shaded valleys or deep water — that stay cooler than their surroundings.</li>
+        <li><strong>Assisted migration in select cases</strong>, where conservationists deliberately relocate especially vulnerable, slow-moving species.</li>
+        <li><strong>Cutting emissions</strong> remains the intervention every other item on this list is ultimately buying time against.</li>
+      </ul>
+    </div>
+
+    <p>None of this is a substitute for reducing the emissions driving the warming in the first place — every adaptation strategy is fundamentally a way of buying ecosystems time, not a way of avoiding the underlying problem. But time matters. A reef that survives one bleaching event has a chance to recover before the next; a forest with an intact corridor can shift gradually instead of collapsing locally. Understanding nature's climate response at this level of specificity is what turns "climate change is bad for the environment" from a slogan into something that can actually guide where protection efforts go next.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Tracking how a changing climate is reshaping the living world.</div>
+</footer>
+
+</body>
+</html>
