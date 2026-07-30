@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — Why Environmental Protection Is Everyone's Infrastructure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --sky-mid: #2f6690;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --forest-light: #6f9463;
+    --ink: #1e2b26;
+    --alert: #c1502e;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+  .hero{
+    position: relative;
+    background: linear-gradient(160deg, var(--forest) 0%, #3c6b3f 55%, var(--forest-light) 100%);
+    color: var(--sand);
+    padding: 4.5rem 2rem 5.5rem;
+    overflow: hidden;
+  }
+  .hero-svg{
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+  }
+  .hero-inner{
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.75rem;
+    color: var(--sun);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.15;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: rgba(247,243,232,0.88);
+    font-weight: 300;
+    max-width: 56ch;
+    margin: 0 auto;
+  }
+  main{
+    max-width: 820px;
+    margin: -1.5rem auto 0;
+    padding: 0 2rem 3rem;
+    position: relative;
+    z-index: 3;
+  }
+  .intro{
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(27,58,75,0.12);
+    padding: 2rem 2.2rem;
+    margin-bottom: 2.5rem;
+    font-size: 1.08rem;
+  }
+  .intro p{ margin: 0; }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--sun);
+    display: inline-block;
+  }
+  .stat-band{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--sky-deep);
+    border: 1px solid var(--sky-deep);
+    margin: 2.5rem 0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .stat-cell{
+    background: var(--sand);
+    text-align: center;
+    padding: 1.6rem 1rem;
+  }
+  .stat-cell .num{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--forest);
+    display: block;
+  }
+  .stat-cell .label{
+    font-size: 0.78rem;
+    color: var(--stone);
+    margin-top: 0.3rem;
+  }
+  .quote-block{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--sky-deep);
+    text-align: center;
+    padding: 1.6rem 1rem;
+    margin: 2.6rem 0;
+    border-top: 1px solid rgba(27,58,75,0.2);
+    border-bottom: 1px solid rgba(27,58,75,0.2);
+  }
+  .action-panel{
+    background: var(--sky-deep);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.2rem;
+    color: var(--sun);
+    border: none;
+    padding: 0;
+  }
+  .action-panel ol{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.8rem;
+    font-size: 0.98rem;
+  }
+  .term-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 2rem 0;
+  }
+  .term-card{
+    background: #fff;
+    border: 1px solid rgba(27,58,75,0.12);
+    border-radius: 6px;
+    padding: 1.1rem 1.3rem;
+  }
+  .term-card .term{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .term-card p{
+    font-size: 0.92rem;
+    margin: 0;
+    color: #3a3a30;
+  }
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+  @media (max-width: 620px){
+    .stat-band, .term-grid{ grid-template-columns: 1fr; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">NatureNest &middot; Journal</div>
+    <h1>Why Environmental Protection Is Everyone's Infrastructure</h1>
+    <p>It's easy to think of conservation as scenery worth saving. It's more accurate — and more motivating — to think of it as plumbing worth maintaining.</p>
+  </div>
+  <svg class="hero-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path fill="#f7f3e8" d="M0,50 C240,90 480,10 720,40 C960,70 1200,20 1440,50 L1440,90 L0,90 Z"></path>
+  </svg>
+</header>
+
+<main>
+  <div class="intro">
+    <p>A forest doesn't announce its decline. It thins gradually, one felled stand at a time, until a canopy that took centuries to close lets in light it was never built to carry. Protecting nature is usually framed as a gift to the future — something owed to people who haven't been born yet. That framing is comfortable because it buys time. It's also incomplete: the costs of degraded land, depleted fisheries, and unstable climate are already being paid, mostly by the communities with the fewest resources to absorb them.</p>
+  </div>
+
+  <h2 class="section-title">Nature as Infrastructure, Not Scenery</h2>
+  <p>It helps to stop treating natural systems as backdrop and start treating them as infrastructure that happens to be alive. Wetlands filter water more cheaply than any treatment plant humans have engineered. Mangrove forests blunt storm surge that would otherwise flatten coastal housing. Topsoil, built at roughly a centimeter every few hundred years, is what stands between agriculture and famine. Wild pollinators, mostly solitary bees rather than managed hives, fertilize a large share of the food humans eat directly. None of this is abstract nature appreciation — it's maintenance work on systems with no adequate substitute once they fail.</p>
+
+  <p>This reframing changes who has a stake in the outcome. Environmental protection isn't a preference some people hold and others don't; it functions more like a shared utility bill. The trouble is the bill lands unevenly. Communities near industrial sites, floodplains, and depleted fisheries tend to absorb the earliest and steepest costs of degradation, with the least capacity to adapt. Protection efforts that ignore this distributional problem — that treat conservation purely as taste rather than justice — tend to struggle politically, because they ask people with the least to give up the most.</p>
+
+  <div class="stat-band">
+    <div class="stat-cell">
+      <span class="num">17%</span>
+      <span class="label">of global land and inland waters formally protected</span>
+    </div>
+    <div class="stat-cell">
+      <span class="num">1 in 3</span>
+      <span class="label">assessed fish stocks currently overfished</span>
+    </div>
+    <div class="stat-cell">
+      <span class="num">&minus;69%</span>
+      <span class="label">average decline in monitored wildlife populations since 1970</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">Where Protection Actually Happens</h2>
+  <p>Most meaningful environmental protection is unglamorous. It happens in permitting offices, water-rights hearings, and the fine print of infrastructure legislation — not primarily in the dramatic imagery that tends to represent it. A wetland is saved or lost based on a zoning variance most residents never hear about. A river runs clean or doesn't depending on whether an agency has the staff and legal standing to inspect a discharge pipe. Getting involved effectively often looks less like a protest and more like showing up to a public comment period, or funding the regulatory bodies that already exist but are chronically underfunded.</p>
+
+  <div class="quote-block">"Protected on paper" and "protected" aren't the same sentence — the gap between them is usually staffing and money.</div>
+
+  <p>At the individual level, a handful of choices carry outsized weight. Reducing meat and dairy consumption addresses a disproportionate share of land and freshwater demand. Flying and driving less addresses the largest personal carbon contributions for most people in wealthy countries. Supporting policy that prices environmental harm accurately matters more than any amount of voluntary restraint alone, since subsidized extraction will typically outcompete good intentions. None of this requires austerity — it requires knowing which levers actually move the number.</p>
+
+  <h2 class="section-title">Urgency Without the Doom Loop</h2>
+  <p>Constant catastrophic framing tends to produce fatigue rather than action — when people are told daily that everything is collapsing, many disengage, not because they've stopped caring but because the scale feels ungovernable. What moves outcomes more reliably is specificity: a named river, a named species, a clear before-and-after. The Montreal Protocol succeeded because it targeted a defined class of chemicals on an enforceable schedule, not because it invoked the planet in the abstract. Restoration tends to succeed at the scale of a watershed, a stretch of coastline, a particular herd — the scale at which people can actually see whether an intervention worked.</p>
+
+  <div class="term-grid">
+    <div class="term-card">
+      <span class="term">Planetary boundary</span>
+      <p>A scientifically estimated threshold beyond which a natural system risks abrupt, hard-to-reverse change.</p>
+    </div>
+    <div class="term-card">
+      <span class="term">Keystone species</span>
+      <p>An organism whose removal disproportionately reshapes its ecosystem relative to its own numbers.</p>
+    </div>
+    <div class="term-card">
+      <span class="term">Additionality</span>
+      <p>Whether a conservation action caused an outcome that wouldn't have happened anyway.</p>
+    </div>
+    <div class="term-card">
+      <span class="term">Ecosystem service</span>
+      <p>A benefit — clean water, pollination, flood control — that a natural system provides without being engineered to.</p>
+    </div>
+  </div>
+
+  <div class="action-panel">
+    <h2>Where to Put Your Attention</h2>
+    <ol>
+      <li><strong>Follow one specific place</strong> — a river, reef, or reserve you can track over years, rather than "the planet" as an abstraction.</li>
+      <li><strong>Show up to the unglamorous meetings</strong> — zoning and water-rights hearings decide more habitat outcomes than most campaigns.</li>
+      <li><strong>Fund enforcement, not just designation</strong> — a protected area without rangers or monitoring is a line on a map.</li>
+      <li><strong>Address diet and travel first</strong> — they're the largest personal levers most households actually control.</li>
+      <li><strong>Expect decades, not seasons</strong> — the places that survive tend to have sustained, unglamorous defenders.</li>
+    </ol>
+  </div>
+
+  <p>None of this is a call to heroism. It's closer to an argument for persistence over spectacle — for treating protection as maintenance that has to be renewed year after year by people willing to keep showing up after the attention has moved elsewhere. That's a smaller ask than saving the world in one gesture. It's also, unlike the gesture, something that actually works.</p>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Field notes on the places worth protecting, and how.</div>
+</footer>
+
+</body>
+</html>

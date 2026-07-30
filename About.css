@@ -1,0 +1,134 @@
+  body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f9f5;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background-color: #14532d;
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .nav-link:hover {
+            color: #a7f3d0 !important;
+        }
+
+        /* Hero Section */
+
+        .about-hero {
+            height: 420px;
+
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.45)),
+                url("/Home image/c2.jfif") center/cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+        }
+
+        /* Section Titles */
+
+        .section-title {
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        /* About Image */
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        /* Cards */
+
+        .nature-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .nature-card img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .nature-card h4 {
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        /* Statistics */
+
+        .stats-section {
+            background-color: #14532d;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        /* CTA */
+
+        .cta-section {
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5),
+                    rgba(0, 0, 0, 0.5)),
+                url("/Home image/c4.jfif") center/cover no-repeat;
+
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: #14532d;
+            color: white;
+        }
+
+        footer a {
+            color: #d1fae5;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — Biodiversity Is the Redundancy That Keeps Ecosystems Standing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --forest-light: #6f9463;
+    --moss: #93a86a;
+    --ink: #1e2b26;
+    --coral: #c1502e;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 1.5rem;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.75rem;
+    color: var(--forest);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.16;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: #45493f;
+    font-weight: 300;
+    max-width: 60ch;
+  }
+
+  .web-strip{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1.2rem 2rem 0.5rem;
+    max-width: 820px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .web-strip .node{
+    font-size: 0.78rem;
+    background: #fff;
+    border: 1px solid rgba(27,58,75,0.15);
+    color: var(--stone);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+  }
+  .web-strip .arrow{ color: var(--moss); font-size: 0.9rem; }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .species-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .species-card{
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(27,58,75,0.12);
+    padding: 1.3rem 1.4rem;
+    border-top: 4px solid var(--forest);
+  }
+  .species-card:nth-child(2){ border-top-color: var(--water); }
+  .species-card:nth-child(3){ border-top-color: var(--sun); }
+  .species-card:nth-child(4){ border-top-color: var(--coral); }
+  .species-card .role{
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+    margin-bottom: 0.3rem;
+  }
+  .species-card h3{
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .species-card p{
+    font-size: 0.92rem;
+    margin: 0;
+    color: #3a3a30;
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    border-left: 4px solid var(--sun);
+    padding: 0.3rem 0 0.3rem 1.4rem;
+    margin: 2.5rem 0;
+  }
+
+  .layer-list{
+    margin: 2rem 0;
+  }
+  .layer{
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(27,58,75,0.1);
+  }
+  .layer:last-child{ border-bottom: none; }
+  .layer .pct{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--forest);
+    font-size: 1.3rem;
+    min-width: 70px;
+  }
+  .layer .desc h4{
+    margin: 0 0 0.2rem;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--sky-deep);
+  }
+  .layer .desc p{
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--stone);
+  }
+
+  .action-panel{
+    background: var(--sky-deep);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .action-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .species-grid{ grid-template-columns: 1fr; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="kicker">NatureNest &middot; Journal</div>
+  <h1>Biodiversity Is the Redundancy That Keeps Ecosystems Standing</h1>
+  <p>A rainforest with five hundred tree species and one with five respond to a drought, a disease, or a storm in very different ways. Diversity isn't decoration — it's the ecosystem's backup system.</p>
+</header>
+
+<div class="web-strip">
+  <span class="node">Soil fungi</span>
+  <span class="arrow">&#8594;</span>
+  <span class="node">Root systems</span>
+  <span class="arrow">&#8594;</span>
+  <span class="node">Pollinators</span>
+  <span class="arrow">&#8594;</span>
+  <span class="node">Fruit &amp; seed</span>
+  <span class="arrow">&#8594;</span>
+  <span class="node">Seed dispersers</span>
+</div>
+
+<main>
+  <article>
+    <p>Biodiversity gets discussed as though it were a moral virtue — more species is simply better, in the way more colors in a garden are simply prettier. That framing isn't wrong, exactly, but it undersells what diversity actually does mechanically. A biodiverse ecosystem functions more like a system with redundant backups than a single fragile chain: if one pollinator declines, others can partially fill the gap; if one tree species succumbs to disease, others hold the soil and canopy together while the forest adjusts. Strip away that redundancy, and the same disturbance that a diverse system absorbs can instead cause a full collapse.</p>
+
+    <h2 class="section-title">Four Roles in the Same Web</h2>
+    <div class="species-grid">
+      <div class="species-card">
+        <div class="role">Keystone species</div>
+        <h3>Sea otters</h3>
+        <p>By preying on sea urchins, sea otters keep urchin populations from overgrazing kelp forests. Where otters have disappeared, kelp forests have collapsed into barren urchin-dominated seafloor within a matter of years.</p>
+      </div>
+      <div class="species-card">
+        <div class="role">Ecosystem engineer</div>
+        <h3>Beavers</h3>
+        <p>Beaver dams create wetlands that store water, filter sediment, and support species from amphibians to songbirds — reshaping hydrology across a watershed far beyond the beavers' own habitat needs.</p>
+      </div>
+      <div class="species-card">
+        <div class="role">Pollinator</div>
+        <h3>Wild bees</h3>
+        <p>Thousands of wild bee species, mostly solitary rather than hive-forming, pollinate a large share of flowering plants and food crops — a role increasingly strained by habitat loss and pesticide exposure.</p>
+      </div>
+      <div class="species-card">
+        <div class="role">Decomposer</div>
+        <h3>Fungi &amp; soil microbes</h3>
+        <p>Fungal networks break down dead organic matter into usable nutrients and form symbiotic connections with plant roots, effectively acting as an underground nutrient-exchange system for entire forests.</p>
+      </div>
+    </div>
+
+    <div class="pull">Losing a species rarely looks like losing one thread. It looks like losing whatever that thread was holding together.</div>
+
+    <h2 class="section-title">Where the Diversity Actually Lives</h2>
+    <p>Biodiversity isn't distributed evenly across the planet, which is part of why certain regions draw a disproportionate share of conservation attention and funding. Tropical rainforests, covering a small fraction of Earth's land surface, are estimated to hold roughly half of all terrestrial species. Coral reefs, an even smaller fraction of the ocean floor, support close to a quarter of all known marine species. This concentration means that protecting a relatively small number of biodiversity hotspots delivers outsized returns compared to spreading the same resources evenly across all land and ocean.</p>
+
+    <div class="layer-list">
+      <div class="layer">
+        <div class="pct">~50%</div>
+        <div class="desc">
+          <h4>Tropical rainforests</h4>
+          <p>Cover roughly 6% of land but host an estimated half of all terrestrial plant and animal species.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="pct">~25%</div>
+        <div class="desc">
+          <h4>Coral reefs</h4>
+          <p>Cover under 1% of the ocean floor yet support close to a quarter of known marine species at some life stage.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="pct">36</div>
+        <div class="desc">
+          <h4>Recognized biodiversity hotspots</h4>
+          <p>Regions identified for exceptional species richness combined with significant habitat loss, prioritized for conservation funding.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Why Losing a Species Rarely Stops There</h2>
+    <p>Ecosystems are built from dependencies that aren't always visible until they break. When a specific moth species declined sharply in parts of its range, the orchid species that depended entirely on it for pollination lost its only reproductive pathway. When wolves were removed from Yellowstone, elk overgrazed streamside vegetation unchecked, which in turn reduced habitat for songbirds and beavers, which in turn changed the hydrology of entire stream systems. These cascades are called trophic cascades, and they're the reason conservation biology increasingly focuses on protecting functional relationships — predator-prey dynamics, pollination networks, seed dispersal — rather than treating each species as an isolated line item to save.</p>
+
+    <div class="action-panel">
+      <h2>How Biodiversity Actually Gets Protected</h2>
+      <ul>
+        <li><strong>Protecting habitat connectivity</strong>, not just isolated reserves, so species can maintain genetic diversity across a landscape.</li>
+        <li><strong>Prioritizing hotspots</strong> — regions with both high species richness and high threat levels — for limited conservation funding.</li>
+        <li><strong>Reducing pesticide and pollutant exposure</strong>, a leading driver of pollinator and amphibian decline specifically.</li>
+        <li><strong>Restoring keystone species and ecosystem engineers</strong> where locally extinct, since their return often triggers wider recovery.</li>
+        <li><strong>Monitoring functional relationships</strong>, not just species counts, since a species can persist in low numbers while its ecological role has already collapsed.</li>
+      </ul>
+    </div>
+
+    <p>The practical upshot is that biodiversity loss is best understood as a systems problem, not a matter of watching a scoreboard decline one species at a time. A rainforest with five hundred tree species and one with five respond very differently to a drought, a pest outbreak, or a warming decade — not because more species is inherently virtuous, but because redundancy is what lets a system absorb a shock instead of unraveling from it. Protecting biodiversity, in that light, is less about preserving variety for its own sake and more about preserving the ecosystem's capacity to keep functioning when conditions change, which they reliably do.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Understanding the web that holds ecosystems together.</div>
+</footer>
+
+</body>
+</html>

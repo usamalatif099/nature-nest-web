@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — Ten Beautiful Places in Nature Worth Knowing About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --sky-mid: #2f6690;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --ink: #1e2b26;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.01em;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+  .hero{
+    position: relative;
+    background: linear-gradient(160deg, var(--sky-deep) 0%, var(--sky-mid) 55%, var(--water) 100%);
+    color: var(--sand);
+    padding: 4.5rem 2rem 5.5rem;
+    overflow: hidden;
+  }
+  .hero-svg{
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+  }
+  .hero-inner{
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.75rem;
+    color: var(--sun);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.15;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: rgba(247,243,232,0.85);
+    font-weight: 300;
+    max-width: 55ch;
+    margin: 0 auto;
+  }
+  main{
+    max-width: 880px;
+    margin: -1.5rem auto 0;
+    padding: 0 2rem 3rem;
+    position: relative;
+    z-index: 3;
+  }
+  .intro{
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(27,58,75,0.12);
+    padding: 2rem 2.2rem;
+    margin-bottom: 3rem;
+    font-size: 1.08rem;
+  }
+  .intro p{ margin: 0; }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--forest);
+    margin: 0 0 0.3rem;
+  }
+  .place{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1.4rem;
+    margin-bottom: 2.6rem;
+    align-items: start;
+  }
+  .place-num{
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--water);
+    line-height: 1;
+    text-align: right;
+  }
+  .place-loc{
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .place p{
+    margin: 0.5rem 0 0;
+    font-size: 1.02rem;
+    color: #2c2a22;
+  }
+  .icon-strip{
+    display: inline-flex;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .icon-strip span{
+    font-size: 0.72rem;
+    background: var(--forest);
+    color: var(--sand);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .divider{
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--stone) 0 6px, transparent 6px 12px);
+    opacity: 0.35;
+    margin: 3rem 0 2.6rem;
+  }
+  .guide-box{
+    background: var(--forest);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .guide-box h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1rem;
+    color: var(--sun);
+  }
+  .guide-box ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .guide-box li{
+    margin-bottom: 0.6rem;
+    font-size: 0.98rem;
+  }
+  .closing{
+    font-size: 1.08rem;
+  }
+  .closing p{ margin-bottom: 1.2rem; }
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+  @media (max-width: 560px){
+    .place{ grid-template-columns: 48px 1fr; gap: 0.9rem; }
+    .place-num{ font-size: 1.6rem; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">NatureNest &middot; Places Worth the Trip</div>
+    <h1>Ten Beautiful Places in Nature Worth Knowing About</h1>
+    <p>From glacial lakes to desert canyons, these are landscapes that reward patience, planning, and a willingness to arrive at the right hour.</p>
+  </div>
+  <svg class="hero-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path fill="#f7f3e8" d="M0,50 C240,90 480,10 720,40 C960,70 1200,20 1440,50 L1440,90 L0,90 Z"></path>
+  </svg>
+</header>
+
+<main>
+  <div class="intro">
+    <p>There's a difference between a place that photographs well and a place that's actually worth going to. The ten below were chosen for the second reason — each has some quality that a photo tends to flatten: the sound of a place, the way the light moves through it at a specific hour, or the sheer scale of it that only registers once you're standing there. Consider this a starting list, not a ranking.</p>
+  </div>
+
+  <h2 class="section-title">The List</h2>
+  <div class="divider" style="margin-top: 0.5rem; margin-bottom: 2rem;"></div>
+
+  <div class="place">
+    <div class="place-num">01</div>
+    <div>
+      <div class="place-loc">Plitvice Lakes &middot; Croatia</div>
+      <p>Sixteen terraced lakes connected by waterfalls, colored an almost implausible turquoise by mineral deposits and algae that shift with the light. Wooden footbridges wind directly over and through the water, which means the sound of falling water is nearly constant. Visit early on a weekday morning in shoulder season — the park is popular enough that midday crowds can be significant in summer.</p>
+      <div class="icon-strip"><span>Lakes</span><span>Waterfalls</span><span>Boardwalks</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">02</div>
+    <div>
+      <div class="place-loc">Namib Desert &middot; Namibia</div>
+      <p>Home to some of the tallest sand dunes on Earth, some exceeding 300 meters, set against a stark blue sky that makes the burnt-orange sand look almost unreal. Deadvlei, a claypan within the dunes, holds centuries-old dead camel-thorn trees preserved by the arid climate — a landscape that looks sculpted rather than grown.</p>
+      <div class="icon-strip"><span>Desert</span><span>Dunes</span><span>Sunrise</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">03</div>
+    <div>
+      <div class="place-loc">Fiordland &middot; New Zealand</div>
+      <p>Steep-walled fjords carved by glaciers, draped in temperate rainforest that clings improbably to near-vertical rock. Milford Sound gets the attention, but Doubtful Sound, reachable only by boat, sees a fraction of the visitors and offers a quiet broken mainly by waterfalls and the occasional pod of dolphins.</p>
+      <div class="icon-strip"><span>Fjords</span><span>Rainforest</span><span>Boat access</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">04</div>
+    <div>
+      <div class="place-loc">Antelope Canyon &middot; Arizona, USA</div>
+      <p>A slot canyon carved from sandstone by flash flooding over thousands of years, narrow enough in places to touch both walls at once. Shafts of sunlight fall through the narrow opening above at midday, lighting the curved walls in shifting shades of orange and purple. Access is guided-tour only, on Navajo Nation land.</p>
+      <div class="icon-strip"><span>Canyon</span><span>Sandstone</span><span>Guided only</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">05</div>
+    <div>
+      <div class="place-loc">Sossusvlei &middot; Namibia</div>
+      <p>Often mentioned alongside the Namib's dunes but distinct enough to merit its own visit: a salt-and-clay pan ringed by some of the region's highest dunes, changing color dramatically from dawn's pale pink to midday's deep rust.</p>
+      <div class="icon-strip"><span>Salt pan</span><span>Dunes</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">06</div>
+    <div>
+      <div class="place-loc">Torres del Paine &middot; Chile</div>
+      <p>Granite towers rising abruptly from Patagonian steppe, ringed by glacial lakes that run turquoise, teal, and slate depending on mineral content and weather. The "W" trek covers the park's signature views over four to five days, though shorter day hikes reach many of the same lookouts.</p>
+      <div class="icon-strip"><span>Mountains</span><span>Glacial lakes</span><span>Trekking</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">07</div>
+    <div>
+      <div class="place-loc">Jiuzhaigou Valley &middot; China</div>
+      <p>A series of turquoise and cobalt lakes, waterfalls, and karst formations in a valley long protected by its Tibetan and Qiang communities before becoming a national park. The lakes' distinct colors come from calcium carbonate deposits and vary seasonally — autumn is generally considered the most vivid.</p>
+      <div class="icon-strip"><span>Lakes</span><span>Karst</span><span>Autumn color</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">08</div>
+    <div>
+      <div class="place-loc">The Faroe Islands &middot; Denmark</div>
+      <p>Eighteen volcanic islands in the North Atlantic, defined by sheer sea cliffs, grass-roofed houses, and near-constant shifting weather. Mulafossur waterfall, dropping directly into the sea beside the village of Gásadalur, is often cited as one of the most photographed spots — deservedly, though the islands reward slower exploration too.</p>
+      <div class="icon-strip"><span>Cliffs</span><span>Waterfalls</span><span>Islands</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">09</div>
+    <div>
+      <div class="place-loc">Salar de Uyuni &middot; Bolivia</div>
+      <p>The world's largest salt flat, over 10,000 square kilometers, becomes a near-perfect mirror during the wet season when a thin layer of water covers the surface, erasing the horizon between ground and sky. In the dry season it instead offers a cracked, hexagonal white expanse stretching to every horizon.</p>
+      <div class="icon-strip"><span>Salt flat</span><span>Mirror effect</span><span>High altitude</span></div>
+    </div>
+  </div>
+
+  <div class="place">
+    <div class="place-num">10</div>
+    <div>
+      <div class="place-loc">Great Barrier Reef &middot; Australia</div>
+      <p>The largest coral reef system on Earth, visible even from space, and home to an extraordinary density of marine life along its more than 2,900 individual reefs. Large sections have suffered significant coral bleaching in recent years due to warming ocean temperatures, which makes visiting it — responsibly, with reef-safe practices — also an act of witness.</p>
+      <div class="icon-strip"><span>Coral reef</span><span>Marine life</span><span>Snorkeling</span></div>
+    </div>
+  </div>
+
+  <div class="guide-box">
+    <h2>Before You Go</h2>
+    <ul>
+      <li><strong>Time your visit around light and crowds, not just season.</strong> Early mornings and shoulder seasons consistently outperform midday summer visits at popular sites.</li>
+      <li><strong>Check access restrictions ahead of time.</strong> Several places on this list — Antelope Canyon, parts of the Faroe Islands, sections of the Great Barrier Reef — require permits, guides, or advance booking.</li>
+      <li><strong>Favor operators with visible conservation practices.</strong> Reef-safe sunscreen, capped group sizes, and marked trails all reduce the visit's footprint on fragile places.</li>
+      <li><strong>Build in a slow day.</strong> The places that tend to be remembered most are the ones seen without a schedule pressing on them.</li>
+    </ul>
+  </div>
+
+  <div class="closing">
+    <p>What connects these ten places isn't scale or fame — some are vast, some are a single waterfall — but the fact that each is still, for now, largely intact. That's worth stating directly, because it isn't guaranteed to stay true. Visiting well, with some care for the place rather than just the photo it produces, is a small way of keeping it that way a little longer.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Places worth the trip, written for people who plan to actually go.</div>
+</footer>
+
+</body>
+</html>

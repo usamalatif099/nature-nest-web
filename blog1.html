@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureNest — Not All Forests Are the Same Emergency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep: #1b3a4b;
+    --water: #3aa3a0;
+    --sun: #f2b134;
+    --sand: #f7f3e8;
+    --stone: #4a4238;
+    --forest: #2f5233;
+    --forest-light: #6f9463;
+    --canopy: #1f3b23;
+    --ink: #1e2b26;
+    --coral: #c1502e;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin: 0;
+    background: var(--sand);
+    color: var(--ink);
+    font-family: 'Nunito Sans', sans-serif;
+    line-height: 1.65;
+  }
+  .brand-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 2rem;
+    background: var(--sky-deep);
+    color: var(--sand);
+  }
+  .brand-bar .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+  }
+  .brand-bar .logo span{ color: var(--sun); }
+  .brand-bar nav{
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 1.6rem;
+    opacity: 0.85;
+  }
+
+  .hero{
+    background: var(--canopy);
+    color: var(--sand);
+    padding: 4rem 2rem 3.5rem;
+  }
+  .hero-inner{
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .hero .kicker{
+    text-transform: uppercase;
+    letter-spacing: 0.26em;
+    font-size: 0.75rem;
+    color: var(--sun);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    font-weight: 600;
+    margin: 0 0 1.1rem;
+    line-height: 1.16;
+  }
+  .hero p{
+    font-size: 1.1rem;
+    color: rgba(247,243,232,0.85);
+    font-weight: 300;
+    max-width: 58ch;
+  }
+
+  main{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  article p{
+    font-size: 1.05rem;
+    margin: 0 0 1.3rem;
+    color: #232921;
+  }
+  h2.section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--sky-deep);
+    margin: 2.6rem 0 1rem;
+  }
+
+  .forest-types{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .ftype{
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid rgba(27,58,75,0.12);
+    padding: 1.3rem 1.4rem;
+  }
+  .ftype .fname{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin-bottom: 0.3rem;
+  }
+  .ftype .fwhere{
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--stone);
+    margin-bottom: 0.6rem;
+  }
+  .ftype p{
+    margin: 0;
+    font-size: 0.92rem;
+    color: #3a3a30;
+  }
+
+  .pull{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sky-deep);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin: 2.6rem 0;
+    border-top: 1px solid rgba(27,58,75,0.2);
+    border-bottom: 1px solid rgba(27,58,75,0.2);
+  }
+
+  .driver-bars{
+    margin: 2rem 0 2.5rem;
+  }
+  .dbar-row{
+    margin-bottom: 1.1rem;
+  }
+  .dbar-label{
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+  .dbar-label .dname{ font-weight: 600; color: var(--ink); }
+  .dbar-label .dpct{ font-family: 'Fraunces', serif; font-weight: 700; color: var(--coral); }
+  .dbar-track{
+    background: rgba(27,58,75,0.08);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .dbar-fill{
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral), var(--sun));
+    border-radius: 999px;
+  }
+
+  .stewardship-box{
+    background: #fff;
+    border-left: 4px solid var(--forest);
+    border-radius: 4px;
+    padding: 1.4rem 1.6rem;
+    margin: 2rem 0;
+    font-size: 0.98rem;
+  }
+
+  .action-panel{
+    background: var(--forest);
+    color: var(--sand);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0;
+  }
+  .action-panel h2{
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    margin: 0 0 1.1rem;
+    color: var(--sun);
+  }
+  .action-panel ul{
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .action-panel li{
+    margin-bottom: 0.7rem;
+    font-size: 0.98rem;
+  }
+
+  footer{
+    background: var(--sky-deep);
+    color: rgba(247,243,232,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer .logo{
+    font-family: 'Fraunces', serif;
+    color: var(--sand);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  footer .logo span{ color: var(--sun); }
+
+  @media (max-width: 600px){
+    .forest-types{ grid-template-columns: 1fr; }
+    .brand-bar nav{ display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="logo">Nature<span>Nest</span></div>
+  <nav>
+    <span>Places</span>
+    <span>Guides</span>
+    <span>Journal</span>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">NatureNest &middot; Journal</div>
+    <h1>Not All Forests Are the Same Emergency</h1>
+    <p>"Save the rainforest" has become shorthand for forest protection generally, but the world's forests differ enormously in what they're losing, why, and what actually stops it.</p>
+  </div>
+</header>
+
+<main>
+  <article>
+    <p>Forests cover roughly a third of Earth's land surface, but that single figure hides enormous variation — a boreal spruce forest in Siberia and a lowland rainforest in the Congo Basin share almost nothing in terms of species, structure, threats, or recovery time, despite both technically counting as "forest" in global statistics. Treating forest loss as one undifferentiated crisis makes for a simpler headline, but it obscures the fact that different forest types are disappearing for different reasons, at different rates, and would need different interventions to protect.</p>
+
+    <h2 class="section-title">Four Forest Types, Four Different Stories</h2>
+    <div class="forest-types">
+      <div class="ftype">
+        <div class="fname">Tropical rainforest</div>
+        <div class="fwhere">Amazon, Congo Basin, Southeast Asia</div>
+        <p>The most biodiverse forest type on Earth, estimated to hold roughly half of all terrestrial species despite covering a small fraction of land area. Primarily threatened by agricultural conversion and logging.</p>
+      </div>
+      <div class="ftype">
+        <div class="fname">Boreal forest</div>
+        <div class="fwhere">Canada, Russia, Scandinavia</div>
+        <p>The largest forest biome by area, storing enormous amounts of carbon in slow-decomposing soil. Increasingly threatened by wildfire frequency and permafrost thaw beneath it.</p>
+      </div>
+      <div class="ftype">
+        <div class="fname">Temperate forest</div>
+        <div class="fwhere">Eastern US, Europe, East Asia</div>
+        <p>Heavily cleared centuries ago for agriculture and settlement in most regions; many temperate forests today are regrowth rather than untouched old growth.</p>
+      </div>
+      <div class="ftype">
+        <div class="fname">Mangrove forest</div>
+        <div class="fwhere">Tropical and subtropical coastlines</div>
+        <p>A relatively small but disproportionately valuable forest type, buffering coastlines from storms and serving as nursery habitat for a large share of coastal fish species.</p>
+      </div>
+    </div>
+
+    <div class="pull">A forest lost to a wildfire and a forest cleared for palm oil are not the same event, even though both show up identically on a satellite deforestation map.</div>
+
+    <h2 class="section-title">Why Rainforests Get Most of the Attention</h2>
+    <p>Tropical rainforests draw a disproportionate share of conservation funding and public attention, and there's a real justification behind it beyond sentiment. Their biodiversity density is genuinely exceptional — a single hectare of Amazon rainforest can contain more tree species than exist across the entire continent of North America. They also store enormous amounts of carbon in living biomass, meaning their loss releases carbon quickly rather than gradually, unlike soil-stored carbon in boreal systems. And critically, once a tropical rainforest is cleared, the nutrient-poor soil underneath — most of the ecosystem's nutrients are held in living plant matter, not the ground — often can't support the same forest regrowing on any human-relevant timescale. Clearing is, in a meaningful sense, closer to permanent than forest loss in most other biomes.</p>
+
+    <h2 class="section-title">What's Actually Driving the Clearing</h2>
+    <p>Deforestation is frequently discussed as though logging alone were the primary cause, but global data tells a more specific story, particularly in tropical regions:</p>
+
+    <div class="driver-bars">
+      <div class="dbar-row">
+        <div class="dbar-label"><span class="dname">Cattle ranching &amp; agriculture</span><span class="dpct">~40%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" style="width: 80%;"></div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-label"><span class="dname">Commodity crops (soy, palm oil)</span><span class="dpct">~25%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" style="width: 50%;"></div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-label"><span class="dname">Logging, legal and illegal</span><span class="dpct">~20%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" style="width: 40%;"></div></div>
+      </div>
+      <div class="dbar-row">
+        <div class="dbar-label"><span class="dname">Infrastructure &amp; mining</span><span class="dpct">~15%</span></div>
+        <div class="dbar-track"><div class="dbar-fill" style="width: 30%;"></div></div>
+      </div>
+    </div>
+    <p style="font-size:0.85rem; color: var(--stone); margin-top: -1rem;">Approximate global shares of tropical deforestation by driver; proportions vary significantly by region and year.</p>
+
+    <p>This breakdown matters because it points at where leverage actually exists. Consumer-facing campaigns often focus on logging and paper products, but in many tropical regions, cattle ranching and commodity agriculture — driven by global demand for beef, soy (largely as animal feed), and palm oil — account for a substantially larger share of forest loss. Supply chain transparency and certification programs for these commodities tend to have more leverage over the actual drivers than campaigns focused narrowly on wood products alone.</p>
+
+    <div class="stewardship-box">
+      <strong>A pattern worth noting:</strong> research across multiple tropical regions has found that forest land managed by Indigenous communities with secure land tenure tends to show significantly lower deforestation rates than comparable forest outside those boundaries — even without formal conservation designation. Securing land rights is increasingly treated by conservation organizations as a direct forest protection strategy, not a separate social issue.
+    </div>
+
+    <div class="action-panel">
+      <h2>Where Forest Protection Actually Gains Ground</h2>
+      <ul>
+        <li><strong>Support supply chain certification</strong> for beef, soy, and palm oil — the commodities driving the largest share of tropical clearing.</li>
+        <li><strong>Back Indigenous land tenure recognition</strong>, which correlates strongly with lower deforestation in managed regions.</li>
+        <li><strong>Distinguish forest types in funding decisions</strong> — a boreal wildfire strategy and a tropical clearing strategy require different tools entirely.</li>
+        <li><strong>Prioritize protecting standing old growth</strong> over new planting, since tropical soil often can't rebuild original forest complexity once cleared.</li>
+        <li><strong>Track satellite deforestation monitoring tools</strong>, which now make near-real-time accountability possible in ways that weren't feasible a decade ago.</li>
+      </ul>
+    </div>
+
+    <p>The world's forests aren't one story being told in different accents — they're several different stories that happen to share a word. Getting specific about which forest, which driver, and which timeline for recovery is what separates protection efforts that actually change outcomes from campaigns that feel good but miss where the pressure is really coming from.</p>
+  </article>
+</main>
+
+<footer>
+  <div class="logo">Nature<span>Nest</span></div>
+  <div>Telling forests apart before trying to save them.</div>
+</footer>
+
+</body>
+</html>
