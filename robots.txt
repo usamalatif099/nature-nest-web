@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usamalatif099.github.io/nature-nest-web/sitemap.xml
